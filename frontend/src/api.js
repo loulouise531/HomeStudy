@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://homestudy-c9p0.onrender.com/api";
 
 const request = async (endpoint, options = {}, token = null) => {
   const headers = {
