@@ -1,4 +1,3 @@
-
 function Assignments({
   assignments,
   loading,
@@ -18,7 +17,6 @@ function Assignments({
           <h2>My Assignments</h2>
           <p>Keep track of your academic workload.</p>
         </div>
-
         <button
           className="add-assignment-button"
           onClick={() => setShowForm(!showForm)}
@@ -26,7 +24,6 @@ function Assignments({
           {showForm ? 'Cancel' : '+ Add Assignment'}
         </button>
       </div>
-
       {showForm && (
         <form
           className="assignment-form"
@@ -37,7 +34,6 @@ function Assignments({
               ? 'Edit Assignment'
               : 'Create New Assignment'}
           </h3>
-
           <label>Assignment Title</label>
           <input
             value={formFields.title}
@@ -46,7 +42,6 @@ function Assignments({
             }
             required
           />
-
           <label>Description</label>
           <textarea
             value={formFields.description}
@@ -54,7 +49,6 @@ function Assignments({
               setFormFields({ ...formFields, description: e.target.value })
             }
           />
-
           <label>Course Name</label>
           <input
             value={formFields.courseName}
@@ -63,7 +57,6 @@ function Assignments({
             }
             required
           />
-
           <label>Due Date</label>
           <input
             type="date"
@@ -73,7 +66,6 @@ function Assignments({
             }
             required
           />
-
           <label>Priority</label>
           <select
             value={formFields.priority}
@@ -85,7 +77,6 @@ function Assignments({
             <option value="Medium">Medium</option>
             <option value="High">High</option>
           </select>
-
           <label>Status</label>
           <select
             value={formFields.status}
@@ -103,9 +94,7 @@ function Assignments({
           </button>
         </form>
       )}
-
       {message && <p className="auth-message">{message}</p>}
-
       <div className="assignment-list">
         {assignments.length === 0 ? (
           <p>No assignments yet. Add your first assignment!</p>
@@ -114,24 +103,22 @@ function Assignments({
             <div className="assignment-card" key={assignment._id}>
               <h3>{assignment.title}</h3>
               <p>{assignment.courseName}</p>
-
               <p>
                 Due: {new Date(assignment.dueDate).toLocaleDateString()}
               </p>
-
               <p>Priority: {assignment.priority}</p>
               <p>Status: {assignment.status}</p>
-
               <div className="assignment-actions">
                 <button
                   type="button"
+                  className="edit-assignment-button"
                   onClick={() => handleEditAssignment(assignment)}
                 >
                   Edit
                 </button>
-
                 <button
                   type="button"
+                  className="delete-assignment-button"
                   onClick={() => handleDeleteAssignment(assignment._id)}
                 >
                   Delete
@@ -144,5 +131,4 @@ function Assignments({
     </main>
   )
 }
-
 export default Assignments

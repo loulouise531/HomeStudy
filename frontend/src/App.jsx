@@ -1,7 +1,5 @@
-
 import { useState, useEffect } from 'react'
 import { Routes, Route, Navigate, useNavigate } from 'react-router-dom'
-
 import {
   loginUser,
   registerUser,
@@ -14,43 +12,32 @@ import {
   updateUser,
   deleteUser,
 } from './api'
-
 import Navbar from './components/Navbar'
 import ProtectedRoute from './components/ProtectedRoute'
-
 import Home from './pages/Home'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import Dashboard from './pages/Dashboard'
 import Assignments from './pages/Assignments'
 import Profile from './pages/Profile'
-
 import './App.css'
 
 function App() {
   const navigate = useNavigate()
-
-  // Authentication state
   const [token, setToken] = useState(localStorage.getItem('token'))
   const [user, setUser] = useState(
     JSON.parse(localStorage.getItem('user') || 'null')
   )
-
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-
-  // Application state
   const [assignments, setAssignments] = useState([])
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState('')
   const [sessionChecking, setSessionChecking] = useState(
     Boolean(localStorage.getItem('token'))
   )
-
-  // Assignment form state
   const [showForm, setShowForm] = useState(false)
-
   const [formFields, setFormFields] = useState({
     title: '',
     description: '',
@@ -60,8 +47,6 @@ function App() {
     status: 'Not Started',
     editingAssignmentId: null,
   })
-
-  // Restore login session
   useEffect(() => {
     const restoreSession = async () => {
       console.log('TOKEN CHECK:', token)
@@ -69,21 +54,16 @@ function App() {
         setSessionChecking(false)
         return
       }
-
       try {
         const data = await getCurrentUser(token)
-
         setUser(data.user)
         localStorage.setItem('user', JSON.stringify(data.user))
-
         const assignmentData = await getAssignments(token)
         setAssignments(assignmentData.assignments)
       } catch (error) {
         console.error('Session restoration failed:', error)
-
         localStorage.removeItem('token')
         localStorage.removeItem('user')
-
         setToken(null)
         setUser(null)
         setAssignments([])
@@ -92,28 +72,21 @@ function App() {
         setSessionChecking(false)
       }
     }
-
     restoreSession()
   }, [token])
-
-  // Login
   const handleLogin = async (e) => {
     e.preventDefault()
     setMessage('')
     setLoading(true)
-
     try {
       const data = await loginUser({ email, password })
-
       localStorage.setItem('token', data.token)
       localStorage.setItem('user', JSON.stringify(data.user))
-
       setToken(data.token)
       setUser(data.user)
       setEmail('')
       setPassword('')
       setMessage('')
-
       navigate('/dashboard')
     } catch (error) {
       setMessage(error.message)
@@ -121,26 +94,20 @@ function App() {
       setLoading(false)
     }
   }
-
-  // Registration
   const handleRegister = async (e) => {
     e.preventDefault()
     setMessage('')
     setLoading(true)
-
     try {
       const data = await registerUser({ name, email, password })
-
       localStorage.setItem('token', data.token)
       localStorage.setItem('user', JSON.stringify(data.user))
-
       setToken(data.token)
       setUser(data.user)
       setName('')
       setEmail('')
       setPassword('')
       setMessage('')
-
       navigate('/dashboard')
     } catch (error) {
       setMessage(error.message)
@@ -148,27 +115,20 @@ function App() {
       setLoading(false)
     }
   }
-
-  // Logout
   const handleLogout = async () => {
     try {
       await logoutUser(token)
     } catch (error) {
       console.error('Logout error:', error.message)
     }
-
     localStorage.removeItem('token')
     localStorage.removeItem('user')
-
     setToken(null)
     setUser(null)
     setAssignments([])
     setMessage('')
-
     navigate('/login')
   }
-
-  // Update student profile
   const handleUpdateProfile = async (userData) => {
     const data = await updateUser(userData, token)
     setUser(data.user)
@@ -176,23 +136,16 @@ function App() {
     setMessage('')
     return data
   }
-
-  // Delete student account
   const handleDeleteAccount = async () => {
     await deleteUser(token)
-
     localStorage.removeItem('token')
     localStorage.removeItem('user')
-
     setToken(null)
     setUser(null)
     setAssignments([])
     setMessage('')
-
     navigate('/')
   }
-
-  // Reset assignment form
   const resetAssignmentForm = () => {
     setFormFields({
       title: '',
@@ -204,13 +157,10 @@ function App() {
       editingAssignmentId: null,
     })
   }
-
-  // Create or update assignment
   const handleCreateAssignment = async (e) => {
     e.preventDefault()
     setMessage('')
     setLoading(true)
-
     const {
       title,
       description,
@@ -220,7 +170,6 @@ function App() {
       status,
       editingAssignmentId,
     } = formFields
-
     const assignmentData = {
       title,
       description,
@@ -229,7 +178,6 @@ function App() {
       priority,
       status,
     }
-
     try {
       if (editingAssignmentId) {
         const data = await updateAssignment(
@@ -237,7 +185,6 @@ function App() {
           assignmentData,
           token
         )
-
         setAssignments((previous) =>
           previous.map((assignment) =>
             assignment._id === editingAssignmentId
@@ -245,19 +192,15 @@ function App() {
               : assignment
           )
         )
-
         setMessage('Assignment updated successfully!')
       } else {
         const data = await createAssignment(assignmentData, token)
-
         setAssignments((previous) => [
           ...previous,
           data.assignment,
         ])
-
         setMessage('Assignment created successfully!')
       }
-
       resetAssignmentForm()
       setShowForm(false)
     } catch (error) {
@@ -266,8 +209,6 @@ function App() {
       setLoading(false)
     }
   }
-
-  // Edit assignment
   const handleEditAssignment = (assignment) => {
     setFormFields({
       title: assignment.title,
@@ -280,46 +221,34 @@ function App() {
       status: assignment.status,
       editingAssignmentId: assignment._id,
     })
-
     setShowForm(true)
     setMessage('')
     navigate('/assignments')
   }
-
-  // Delete assignment
   const handleDeleteAssignment = async (id) => {
     const confirmed = window.confirm(
       'Are you sure you want to delete this assignment?'
     )
-
     if (!confirmed) return
-
     try {
       await deleteAssignment(id, token)
-
       setAssignments((previous) =>
         previous.filter((assignment) => assignment._id !== id)
       )
-
       setMessage('Assignment deleted successfully!')
     } catch (error) {
       setMessage(error.message)
     }
   }
-
-  // Wait for saved session verification
   if (sessionChecking) {
     return <div className="auth-container">Loading HomeStudy...</div>
   }
-
   return (
     <>
       <Navbar user={user} handleLogout={handleLogout} />
-
       <Routes>
         {/* Public pages */}
         <Route path="/" element={<Home />} />
-
         <Route
           path="/login"
           element={
@@ -337,7 +266,6 @@ function App() {
             )
           }
         />
-
         <Route
           path="/register"
           element={
@@ -357,7 +285,6 @@ function App() {
             )
           }
         />
-
         {/* Protected pages */}
         <Route
           path="/dashboard"
@@ -370,7 +297,6 @@ function App() {
             </ProtectedRoute>
           }
         />
-
         <Route
           path="/assignments"
           element={
@@ -390,7 +316,6 @@ function App() {
             </ProtectedRoute>
           }
         />
-
         <Route
           path="/profile"
           element={
@@ -403,7 +328,6 @@ function App() {
             </ProtectedRoute>
           }
         />
-
         {/* Unknown URLs */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

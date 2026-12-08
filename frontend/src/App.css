@@ -134,11 +134,6 @@
   margin-top: 10px;
 }
 
-
-/* ==================================
-   HOMESTUDY NAVIGATION
-================================== */
-
 .app-navbar {
   width: 100%;
   min-height: 76px;
@@ -198,10 +193,6 @@
   background: #06636d;
   color: white;
 }
-
-/* ==================================
-   HOME / LANDING PAGE
-================================== */
 
 .home-page {
   min-height: calc(100vh - 76px);
@@ -316,10 +307,6 @@
   margin-bottom: 0;
 }
 
-/* ==================================
-   DASHBOARD
-================================== */
-
 .dashboard-content {
   max-width: 1100px;
   margin: 45px auto;
@@ -361,11 +348,6 @@
 .assignment-form button:hover {
   background: #06636d;
 }
-
-/* ==================================
-   AUTHENTICATION / PROFILE
-================================== */
-
 .auth-container {
   width: min(100% - 30px, 460px);
   margin: 65px auto;
@@ -405,10 +387,6 @@
   color: #087f8c;
   font-size: 14px;
 }
-
-/* ==================================
-   RESPONSIVE DESIGN
-================================== */
 
 @media (max-width: 768px) {
   .app-navbar {
@@ -462,10 +440,6 @@
     padding: 24px;
   }
 }
-
-/* ==================================
-   DASHBOARD OVERVIEW
-================================== */
 
 .dashboard-welcome {
   margin-bottom: 30px;
@@ -529,5 +503,184 @@
 @media (max-width: 600px) {
   .dashboard-stats {
     grid-template-columns: 1fr;
+  }
+}
+
+.assignment-list {
+  max-width: 900px;
+  margin: 35px auto;
+  grid-template-columns: 1fr;
+}
+
+.assignment-card {
+  width: 100%;
+  padding: 28px;
+  border-radius: 14px;
+}
+
+.assignment-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.assignment-actions button {
+  min-width: 95px;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.edit-assignment-button {
+  background: #087f8c;
+  color: white;
+}
+
+.edit-assignment-button:hover {
+  background: #06636d;
+  transform: translateY(-2px);
+}
+
+.delete-assignment-button {
+  background: #fff0f0;
+  color: #c0392b;
+}
+
+.delete-assignment-button:hover {
+  background: #fbdada;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .assignment-card {
+    padding: 20px;
+  }
+
+  .assignment-actions {
+    flex-wrap: wrap;
+  }
+}
+
+.assignment-actions .delete-assignment-button {
+  background: #fff0f0;
+  color: #c0392b;
+}
+
+.assignment-actions .delete-assignment-button:hover {
+  background: #fbdada;
+}
+
+.auth-page {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background: var(--background);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 40px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.auth-logo {
+  display: block;
+  margin-bottom: 25px;
+  color: var(--primary);
+  font-size: 30px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.auth-card h2 {
+  margin-bottom: 10px;
+  text-align: center;
+  font-size: 27px;
+}
+
+.auth-card > p {
+  margin-bottom: 28px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-card label {
+  margin-top: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  outline: none;
+}
+
+.auth-card input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.auth-button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: white;
+  font-weight: 700;
+}
+
+.auth-button:hover {
+  background: var(--primary-dark);
+}
+
+.auth-card .auth-footer {
+  margin-top: 25px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.auth-footer a,
+.auth-back {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.auth-back {
+  display: block;
+  text-align: center;
+  font-size: 14px;
+}
+
+.auth-message {
+  color: var(--danger);
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 28px 22px;
   }
 }

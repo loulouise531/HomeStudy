@@ -1,4 +1,3 @@
-
 import { Link } from 'react-router-dom'
 
 function Home() {
@@ -6,7 +5,6 @@ function Home() {
     <div className="home-page">
       <header className="home-header">
         <h1>HomeStudy</h1>
-
         <nav>
           <Link to="/login">Sign In</Link>
           <Link to="/register" className="home-signup">
@@ -14,33 +12,27 @@ function Home() {
           </Link>
         </nav>
       </header>
-
       <main className="home-content">
         <section className="home-hero">
           <p className="home-tagline">YOUR STUDIES, ORGANIZED</p>
-
           <h2>
             Take control of your
             <span> academic journey.</span>
           </h2>
-
           <p>
             HomeStudy helps students organize assignments,
             manage deadlines, and stay on top of their
-            academic workload — all in one place.
+            academic workload all in one place.
           </p>
-
           <div className="home-actions">
             <Link to="/register" className="home-primary-button">
               Get Started
             </Link>
-
             <Link to="/login" className="home-secondary-button">
               I already have an account
             </Link>
           </div>
         </section>
-
         <section className="home-features">
           <div className="feature-card">
             <h3>Manage Assignments</h3>
@@ -49,7 +41,6 @@ function Home() {
               assignments in one convenient place.
             </p>
           </div>
-
           <div className="feature-card">
             <h3>Track Deadlines</h3>
             <p>
@@ -57,7 +48,6 @@ function Home() {
               prioritize your workload.
             </p>
           </div>
-
           <div className="feature-card">
             <h3>Stay Organized</h3>
             <p>
